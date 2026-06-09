@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#070708" />
+  <title>NNEZ2427 · 原版生存服务器</title>
+  <meta name="description" content="NNEZ2427 — 纯公益 Minecraft 原版生存服务器，第二周目运行中。困难难度、死亡不掉落、生电友好、零容忍外挂。以友谊为核心，打造纯粹联机体验。" />
+  <meta property="og:title" content="NNEZ2427 · 原版生存服务器" />
+  <meta property="og:description" content="纯公益 · 原版困难 · 死亡不掉落 · 以友谊为核心" />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="icon" href="assets/favicon.ico?v=3" sizes="any" />
+  <link rel="apple-touch-icon" href="assets/grass-icon.png?v=3" />
+  <link rel="stylesheet" href="css/style.css" />
+
+  <!-- Lenis 平滑滚动 (~4KB) -->
+  <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js" defer></script>
+  <!-- GSAP + ScrollTrigger (用于 scroll-driven 动画) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.7/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.7/ScrollTrigger.min.js" defer></script>
+</head>
+<body data-theme="dark">
+  <!-- 页面过渡遮罩 -->
+  <div id="preloader" aria-hidden="true">
+    <div class="preloader-inner">
+      <img class="loader-block" src="assets/grass-icon.png?v=3" alt="NNEZ2427" width="64" height="64" />
+      <div class="loader-text">NNEZ<span>2427</span></div>
+      <div class="loader-bar"><span></span></div>
+    </div>
+  </div>
+
+  <!-- 背景粒子 -->
+  <canvas id="bg-canvas" aria-hidden="true"></canvas>
+  <div class="grid-overlay" aria-hidden="true"></div>
+  <div class="noise" aria-hidden="true"></div>
+  <div class="vignette" aria-hidden="true"></div>
+
+  <!-- 导航 -->
+  <header class="nav" id="nav" data-nav-theme="light">
+    <div class="nav-inner">
+      <a href="#home" class="nav-logo" aria-label="NNEZ2427 首页">
+        <img class="logo-cube" src="assets/grass-icon.png?v=3" alt="" width="28" height="28" />
+        <span>NNEZ<b>2427</b></span>
+      </a>
+      <nav class="nav-links" aria-label="主导航">
+        <a href="#about" data-link>关于</a>
+        <a href="#features" data-link>特色</a>
+        <a href="#address" data-link>地址</a>
+        <a href="#rules" data-link>规则</a>
+        <a href="#join" data-link>加入</a>
+      </nav>
+      <a href="#join" class="nav-cta" data-link>加入我们</a>
+      <button class="nav-burger" id="burger" aria-label="菜单" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- 移动端菜单 -->
+  <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+    <div class="mobile-menu-inner">
+      <a href="#about" data-link>关于</a>
+      <a href="#features" data-link>特色</a>
+      <a href="#address" data-link>地址</a>
+      <a href="#rules" data-link>规则</a>
+      <a href="#join" data-link>加入</a>
+    </div>
+  </div>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero" id="home" data-theme-section="dark">
+      <div class="hero-content">
+        <div class="hero-tag" data-reveal="fade-up">WORLD 02 · 第二周目运行中</div>
+        <h1 class="hero-title" data-split="lines">
+          原版 生存
+          为 友谊 而生
+        </h1>
+        <p class="hero-sub" data-reveal="fade-up" data-delay="0.4">纯公益 · 完全免费 · 无氪金 · 困难难度 · 死亡不掉落物品<br>一个纯粹的 Minecraft 联机世界，等你来书写故事。</p>
+        <div class="hero-actions" data-reveal="fade-up" data-delay="0.6">
+          <a href="#join" class="btn btn-primary magnetic" data-link>立即加入 <span class="btn-arrow">→</span></a>
+          <a href="#address" class="btn btn-ghost magnetic" data-link>查看服务器地址</a>
+        </div>
+        <div class="hero-stats" data-reveal="fade-up" data-delay="0.8">
+          <div class="stat"><b data-count="2">0</b><span>当前周目</span></div>
+          <div class="stat"><b id="uptimeDays">0</b><span>稳定运行天数</span></div>
+          <div class="stat"><b data-count="100">0</b><span>% 公益免费</span></div>
+          <div class="stat"><b data-count="0">0</b><span>付费项目</span></div>
+        </div>
+      </div>
+      <div class="scroll-hint" aria-hidden="true"><span>向下滚动</span><div class="mouse"></div></div>
+    </section>
+
+    <!-- Marquee 跑马灯 -->
+    <div class="marquee" data-reveal="clip">
+      <div class="marquee-track" data-marquee>
+        <div class="marquee-list">
+          <span>纯净原版 ✦ 困难难度 ✦ 生电友好 ✦ 死亡保护 ✦ 零容忍外挂 ✦ 完全免费 ✦ 以友谊为核心 ✦&nbsp;</span>
+          <span>纯净原版 ✦ 困难难度 ✦ 生电友好 ✦ 死亡保护 ✦ 零容忍外挂 ✦ 完全免费 ✦ 以友谊为核心 ✦&nbsp;</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 运行计时 -->
+    <section class="uptime" id="uptime" data-theme-section="dark">
+      <div class="uptime-inner" data-reveal="clip">
+        <span class="kicker">// 稳定运行</span>
+        <h2 data-split="lines">服务器已稳定运行</h2>
+        <div class="uptime-clock" id="uptimeClock" aria-live="polite">
+          <div class="uc-item"><b id="ucDays">0</b><span>天</span></div>
+          <div class="uc-sep">:</div>
+          <div class="uc-item"><b id="ucHours">00</b><span>时</span></div>
+          <div class="uc-sep">:</div>
+          <div class="uc-item"><b id="ucMins">00</b><span>分</span></div>
+          <div class="uc-sep">:</div>
+          <div class="uc-item"><b id="ucSecs">00</b><span>秒</span></div>
+        </div>
+        <p class="uptime-since" data-reveal="fade-up">自 2026 年 1 月 1 日起持续运行 · 与你不见不散</p>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="about" id="about" data-theme-section="dark">
+      <div class="section-head" data-reveal="clip">
+        <span class="kicker">// 关于服务器</span>
+        <h2 data-split="lines">一个把「友谊」放在第一位的世界</h2>
+      </div>
+      <div class="about-grid">
+        <p class="about-lead" data-reveal="fade-up">NNEZ2427 是一个纯公益性质的 Minecraft 原版生存服务器，目前正处于<b>第二周目</b>。我们坚持原版玩法，困难难度，死亡不掉落物品——挑战与温度并存。</p>
+        <p class="about-text" data-reveal="fade-up" data-delay="0.15">这里没有付费特权，没有氪金道具，所有玩家在同一片土地上平等地生存、建造、探索。我们相信，真正让一个服务器长存的，不是华丽的插件，而是玩家之间真挚的友谊与共同书写的故事。</p>
+      </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section class="features" id="features" data-theme-section="dark">
+      <div class="section-head" data-reveal="clip">
+        <span class="kicker">// 六大特色</span>
+        <h2 data-split="lines">为什么选择 NNEZ2427</h2>
+      </div>
+      <div class="cards">
+        <article class="card" data-reveal="fade-up">
+          <div class="card-icon">🌐</div>
+          <h3>多元社区</h3>
+          <p>包容各类玩家——建筑党、红石佬、探险家、PVP 爱好者，在这里都能找到伙伴与归属。</p>
+          <span class="card-num">01</span>
+        </article>
+        <article class="card" data-reveal="fade-up" data-delay="0.1">
+          <div class="card-icon">⛏️</div>
+          <h3>硬核原版</h3>
+          <p>困难难度、死亡保护、纯净玩法。无魔改插件干扰，体验最地道的 Minecraft 生存。</p>
+          <span class="card-num">02</span>
+        </article>
+        <article class="card" data-reveal="fade-up" data-delay="0.2">
+          <div class="card-icon">🔴</div>
+          <h3>生电友好</h3>
+          <p>支持自动农场、刷铁机等红石机械，允许 Litematica 等生电辅助模组（大型装置需报备）。</p>
+          <span class="card-num">03</span>
+        </article>
+        <article class="card" data-reveal="fade-up" data-delay="0.3">
+          <div class="card-icon">🚀</div>
+          <h3>紧跟更新</h3>
+          <p>及时跟进 Minecraft 官方版本，第一时间体验新生物、新方块与新机制。</p>
+          <span class="card-num">04</span>
+        </article>
+        <article class="card" data-reveal="fade-up" data-delay="0.4">
+          <div class="card-icon">🛡️</div>
+          <h3>零容忍外挂</h3>
+          <p>严禁飞行、复制、矿透、投影打印机等破坏公平的功能。一经发现，永久封禁。</p>
+          <span class="card-num">05</span>
+        </article>
+        <article class="card" data-reveal="fade-up" data-delay="0.5">
+          <div class="card-icon">💚</div>
+          <h3>纯公益</h3>
+          <p>完全免费，没有任何付费项目。服务器由热爱支撑，只为还原最初的快乐。</p>
+          <span class="card-num">06</span>
+        </article>
+      </div>
+    </section>
+
+    <!-- Marquee 2 -->
+    <div class="marquee marquee--reverse" data-reveal="clip" aria-hidden="true">
+      <div class="marquee-track" data-marquee="right">
+        <div class="marquee-list">
+          <span>MINECRAFT ✦ 原版生存 ✦ 纯公益 ✦ 友谊第一 ✦ 生电友好 ✦ ZERO PAY-TO-WIN ✦&nbsp;</span>
+          <span>MINECRAFT ✦ 原版生存 ✦ 纯公益 ✦ 友谊第一 ✦ 生电友好 ✦ ZERO PAY-TO-WIN ✦&nbsp;</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ADDRESS -->
+    <section class="address" id="address" data-theme-section="dark">
+      <div class="section-head" data-reveal="clip">
+        <span class="kicker">// 服务器地址</span>
+        <h2 data-split="lines">连接到我们的世界</h2>
+      </div>
+      <div class="ip-cards">
+        <div class="ip-card" data-reveal="fade-up">
+          <div class="ip-top">
+            <span class="ip-badge live">● SURVIVAL</span>
+            <span class="ip-tag">原版困难 · 无传送</span>
+          </div>
+          <h3>生存服</h3>
+          <div class="ip-row">
+            <code id="ip1">110.42.33.89</code>
+            <button class="copy-btn" data-copy="110.42.33.89" aria-label="复制生存服地址">复制</button>
+          </div>
+          <p class="ip-desc">原版困难模式，无传送指令，全靠双脚与方块探索这片大陆。</p>
+          <div class="ip-alt">
+            <span class="ip-alt-label">备用 IPv6</span>
+            <code id="ip1v6">240E:F7:A020:203::9:1a7</code>
+            <button class="copy-btn copy-mini" data-copy="240E:F7:A020:203::9:1a7" aria-label="复制备用 IPv6 地址">复制</button>
+          </div>
+        </div>
+        <div class="ip-card" data-reveal="fade-up" data-delay="0.15">
+          <div class="ip-top">
+            <span class="ip-badge net">● NETDISK</span>
+            <span class="ip-tag">资源 · 地图存档</span>
+          </div>
+          <h3>网盘</h3>
+          <div class="ip-row">
+            <code id="ip2">110.42.111.49:2427</code>
+            <button class="copy-btn" data-copy="110.42.111.49:2427" aria-label="复制网盘地址">复制</button>
+          </div>
+          <p class="ip-desc">用于资源下载与地图存档，方便玩家备份与分享精彩作品。</p>
+        </div>
+      </div>
+      <div class="specs" data-reveal="fade-up" data-delay="0.3">
+        <div class="spec">
+          <span class="spec-ico">🧠</span>
+          <div><b>Intel Core i9-14900KF</b><span>高频处理器 · 流畅承载大型生电与多人同时在线</span></div>
+        </div>
+        <div class="spec">
+          <span class="spec-ico">☁️</span>
+          <div><b>托管于雨云 RainYun</b><span>专业机房 · 稳定网络 · 低延迟体验</span></div>
+        </div>
+        <div class="spec">
+          <span class="spec-ico">🛰️</span>
+          <div><b>双栈接入</b><span>支持 IPv4 / IPv6 · 备用地址保障稳定连接</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RULES -->
+    <section class="rules" id="rules" data-theme-section="dark">
+      <div class="section-head" data-reveal="clip">
+        <span class="kicker">// 核心规则</span>
+        <h2 data-split="lines">共同守护这片净土</h2>
+      </div>
+      <ol class="rule-list">
+        <li data-reveal="fade-up"><span class="rule-n">01</span><div><h3>尊重物权</h3><p>使用他人物品必须征得本人同意，未经允许不得擅自取用。</p></div></li>
+        <li data-reveal="fade-up" data-delay="0.08"><span class="rule-n">02</span><div><h3>禁用作弊</h3><p>严禁飞行、复制等任何作弊软件，一经发现永久封禁。</p></div></li>
+        <li data-reveal="fade-up" data-delay="0.16"><span class="rule-n">03</span><div><h3>模组规范</h3><p>允许使用生电辅助类模组（如 Litematica 等的查看功能、Tweakeroo 等）；<b>但严禁投影打印机（自动打印）、矿物透视（X-Ray）等破坏公平的功能。</b></p></div></li>
+        <li data-reveal="fade-up" data-delay="0.24"><span class="rule-n">04</span><div><h3>文明联机</h3><p>禁止扰乱公共秩序，禁止任何形式的人身攻击与恶意挑衅。</p></div></li>
+        <li data-reveal="fade-up" data-delay="0.32"><span class="rule-n">05</span><div><h3>保护财产</h3><p>禁止破坏或盗取他人建筑与财产，共建安全的生存环境。</p></div></li>
+        <li data-reveal="fade-up" data-delay="0.40"><span class="rule-n">06</span><div><h3>装置报备</h3><p>大型生电装置需提前向管理报备，避免影响服务器整体性能。</p></div></li>
+      </ol>
+    </section>
+
+    <!-- JOIN / CTA -->
+    <section class="join" id="join" data-theme-section="lime">
+      <div class="join-inner" data-reveal="clip">
+        <span class="kicker">// 加入我们</span>
+        <h2 data-split="lines" class="join-title">准备好开启你的生存故事了吗？</h2>
+        <p data-reveal="fade-up" data-delay="0.3">加入方式很简单——进入官方 QQ 群，获取白名单后即可连接服务器。我们在世界的另一端等你。</p>
+        <div class="qq-box" data-reveal="fade-up" data-delay="0.45">
+          <div class="qq-label">官方 QQ 群</div>
+          <div class="qq-row">
+            <code id="qq">902944189</code>
+            <button class="copy-btn" data-copy="902944189" aria-label="复制 QQ 群号">复制群号</button>
+          </div>
+          <small>进群后联系管理员申请白名单</small>
+        </div>
+        <div class="join-steps" data-reveal="fade-up" data-delay="0.6">
+          <div class="jstep"><b>1</b><span>加入 QQ 群</span></div>
+          <span class="jline"></span>
+          <div class="jstep"><b>2</b><span>申请白名单</span></div>
+          <span class="jline"></span>
+          <div class="jstep"><b>3</b><span>连接开玩</span></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <img class="logo-cube" src="assets/grass-icon.png?v=3" alt="" width="28" height="28" />
+        <span>NNEZ<b>2427</b></span>
+        <p>纯公益 Minecraft 原版生存服务器 · 以友谊为核心</p>
+      </div>
+      <div class="footer-cols">
+        <div><h4>导航</h4><a href="#about" data-link>关于</a><a href="#features" data-link>特色</a><a href="#address" data-link>地址</a><a href="#rules" data-link>规则</a></div>
+        <div><h4>地址</h4><a href="#address" data-link>生存服</a><a href="#address" data-link>网盘</a></div>
+        <div><h4>加入</h4><a href="#join" data-link>QQ 群 902944189</a></div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span id="year"></span> NNEZ2427 · 本站与 Mojang / Microsoft 无官方关联</span>
+      <button id="toTop" class="to-top magnetic" aria-label="回到顶部">↑ 顶部</button>
+    </div>
+  </footer>
+
+  <script src="js/main.js" defer></script>
+</body>
+</html>
